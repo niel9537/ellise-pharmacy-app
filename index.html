@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#149e5a">
+<title>Apotek Ellise · Stock Opname</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
+<style>
+:root{
+  --green:#149e5a; --green-d:#0d7c44; --green-l:#e7f6ee; --green-xl:#f3fbf6;
+  --ink:#13352a; --muted:#5d7c6e; --line:#d7e8de; --bg:#f5faf7; --card:#ffffff;
+  --warn:#e0a800; --danger:#d64545; --info:#2f80ed; --radius:14px;
+  --shadow:0 2px 10px rgba(20,158,90,.08); --shadow-lg:0 8px 28px rgba(13,124,68,.16);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+[data-theme="dark"]{
+  --green:#22c576; --green-d:#1aa763; --green-l:#143427; --green-xl:#0f261d;
+  --ink:#e8f3ec; --muted:#8fb6a3; --line:#234436; --bg:#0a1a13; --card:#10241a;
+  --shadow:0 2px 10px rgba(0,0,0,.3); --shadow-lg:0 8px 28px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.45}
+button,input,select,textarea{font-family:inherit;font-size:16px}
+a{color:var(--green-d);text-decoration:none}
+.hidden{display:none!important}
+
+/* ===== LOGIN ===== */
+#loginView{min-height:100vh;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(160deg,var(--green) 0%,var(--green-d) 100%);padding:24px}
+.login-card{background:var(--card);border-radius:20px;padding:28px 22px;width:100%;max-width:380px;box-shadow:var(--shadow-lg)}
+.brand{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:18px}
+.brand .logo{width:72px;height:72px;border-radius:18px;background:var(--green-l);display:flex;align-items:center;justify-content:center}
+.brand h1{margin:0;font-size:21px;color:var(--green-d)}
+.brand p{margin:0;color:var(--muted);font-size:13px}
+
+/* ===== APP SHELL ===== */
+.appbar{position:sticky;top:0;z-index:30;background:var(--green);color:#fff;
+  padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 12px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.appbar h2{margin:0;font-size:18px;font-weight:700;flex:1}
+.appbar .iconbtn{background:rgba(255,255,255,.16);border:none;color:#fff;width:38px;height:38px;border-radius:10px;font-size:18px;display:flex;align-items:center;justify-content:center}
+.netdot{width:9px;height:9px;border-radius:50%;background:#7CFFB0;box-shadow:0 0 0 3px rgba(124,255,176,.25)}
+.netdot.off{background:#ffd27c;box-shadow:0 0 0 3px rgba(255,210,124,.25)}
+main{padding:14px 14px calc(86px + var(--safe-b));max-width:760px;margin:0 auto}
+
+/* ===== BOTTOM NAV ===== */
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);
+  border-top:1px solid var(--line);display:flex;padding-bottom:var(--safe-b);box-shadow:0 -4px 16px rgba(13,124,68,.07)}
+.bottomnav button{flex:1;background:none;border:none;padding:8px 2px 7px;color:var(--muted);
+  display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600}
+.bottomnav button.active{color:var(--green-d)}
+.bottomnav button.active .ico{transform:translateY(-1px)}
+.bottomnav .ico{font-size:21px;line-height:1}
+
+/* ===== COMPONENTS ===== */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 10px;font-size:16px;color:var(--green-d)}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-size:12.5px;color:var(--muted);font-weight:600;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:12px 12px;border:1.5px solid var(--line);border-radius:11px;
+  background:var(--card);color:var(--ink);outline:none;transition:border-color .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--green)}
+textarea{min-height:64px;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:13px 16px;border:none;border-radius:12px;
+  background:var(--green);color:#fff;font-weight:700;font-size:15px;cursor:pointer;transition:filter .15s}
+.btn:active{filter:brightness(.94)}
+.btn.sec{background:var(--green-l);color:var(--green-d)}
+.btn.ghost{background:transparent;color:var(--green-d);border:1.5px solid var(--line)}
+.btn.danger{background:var(--danger)}
+.btn.sm{width:auto;padding:8px 12px;font-size:13px;border-radius:9px}
+.btn.warn{background:var(--warn)}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow)}
+.stat .v{font-size:22px;font-weight:800;color:var(--green-d);line-height:1.1}
+.stat .l{font-size:12px;color:var(--muted);margin-top:4px}
+.stat.warn .v{color:var(--warn)} .stat.danger .v{color:var(--danger)} .stat.info .v{color:var(--info)}
+.pill{display:inline-block;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700}
+.pill.green{background:var(--green-l);color:var(--green-d)}
+.pill.warn{background:#fdf3d6;color:#9a7400}
+.pill.danger{background:#fbe1e1;color:#a82e2e}
+.pill.gray{background:#eceff0;color:#5d7c6e}
+.listitem{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;margin-bottom:9px;background:var(--card)}
+.listitem .meta{flex:1;min-width:0}
+.listitem .meta .t{font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.listitem .meta .s{font-size:12px;color:var(--muted);margin-top:2px}
+.searchbar{display:flex;gap:8px;margin-bottom:12px;position:sticky;top:62px;z-index:20}
+.searchbar input{flex:1}
+.searchbar .iconbtn{width:48px;flex:none;background:var(--green);color:#fff;border:none;border-radius:11px;font-size:20px}
+.empty{text-align:center;color:var(--muted);padding:34px 10px}
+.empty .e{font-size:38px;opacity:.5}
+.fab{position:fixed;right:16px;bottom:calc(78px + var(--safe-b));z-index:35;width:56px;height:56px;border-radius:50%;
+  background:var(--green);color:#fff;border:none;font-size:28px;box-shadow:var(--shadow-lg);display:flex;align-items:center;justify-content:center}
+
+/* ===== SHEET / MODAL ===== */
+.sheet-overlay{position:fixed;inset:0;background:rgba(8,30,20,.45);z-index:60;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.sheet-overlay.show{opacity:1;pointer-events:auto}
+.sheet{background:var(--card);width:100%;max-width:560px;max-height:92vh;overflow-y:auto;border-radius:20px 20px 0 0;
+  padding:8px 16px calc(24px + var(--safe-b));transform:translateY(100%);transition:transform .25s}
+.sheet-overlay.show .sheet{transform:translateY(0)}
+.sheet .grabber{width:42px;height:5px;border-radius:5px;background:var(--line);margin:8px auto 6px}
+.sheet h3{margin:6px 0 12px;color:var(--green-d)}
+.tabs{display:flex;gap:6px;background:var(--green-xl);border-radius:12px;padding:4px;margin-bottom:12px;overflow-x:auto}
+.tabs button{flex:1;white-space:nowrap;background:none;border:none;padding:9px 10px;border-radius:9px;color:var(--muted);font-weight:700;font-size:13px}
+.tabs button.active{background:var(--card);color:var(--green-d);box-shadow:var(--shadow)}
+
+/* ===== TOAST ===== */
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + var(--safe-b));z-index:90;
+  background:var(--ink);color:#fff;padding:11px 18px;border-radius:30px;font-size:13.5px;font-weight:600;
+  box-shadow:var(--shadow-lg);opacity:0;transition:opacity .25s,transform .25s;max-width:90%;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(-4px)}
+#toast.err{background:var(--danger)} #toast.ok{background:var(--green-d)}
+
+.spinner{width:20px;height:20px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loader{position:fixed;inset:0;background:rgba(245,250,247,.7);z-index:80;display:flex;align-items:center;justify-content:center}
+[data-theme="dark"] .loader{background:rgba(10,26,19,.7)}
+.loader .spinner{border-color:rgba(20,158,90,.25);border-top-color:var(--green)}
+.section-title{font-size:13px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:18px 4px 8px}
+.sync-banner{background:var(--warn);color:#3a2c00;border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px}
+.kv{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.kv:last-child{border-bottom:none}
+.kv .k{color:var(--muted)} .kv .v{font-weight:700}
+#scanner{width:100%;border-radius:12px;overflow:hidden;background:#000;aspect-ratio:4/3;margin-bottom:10px}
+.calc-out{background:var(--green-xl);border:1px dashed var(--green);border-radius:11px;padding:10px 12px;margin-top:8px;font-size:13.5px}
+.calc-out b{color:var(--green-d);font-size:17px}
+.hint{font-size:11.5px;color:var(--muted);margin-top:4px}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginView">
+  <div class="login-card">
+    <div class="brand">
+      <div class="logo"><img src="icon-192.png" width="56" height="56" alt="logo" style="border-radius:14px"></div>
+      <h1 id="brandName">Apotek Ellise</h1>
+      <p>Sistem Stock Opname Obat</p>
+    </div>
+    <label>Username</label>
+    <input id="liUser" autocomplete="username" placeholder="mis. apoteker">
+    <label>Password</label>
+    <input id="liPass" type="password" autocomplete="current-password" placeholder="••••••">
+    <div style="height:16px"></div>
+    <button class="btn" id="btnLogin"><span>Masuk</span></button>
+    <p class="hint" style="text-align:center;margin-top:14px">Apotek Ellise · Gunungsitoli, Nias</p>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="appView" class="hidden">
+  <div class="appbar">
+    <span class="netdot" id="netdot" title="status koneksi"></span>
+    <h2 id="pageTitle">Dashboard</h2>
+    <button class="iconbtn" id="btnTheme" title="Mode gelap">🌙</button>
+    <button class="iconbtn" id="btnMenu" title="Menu">⋮</button>
+  </div>
+  <main id="content"></main>
+
+  <button class="fab hidden" id="fab">＋</button>
+
+  <nav class="bottomnav">
+    <button data-page="dashboard" class="active"><span class="ico">🏠</span>Beranda</button>
+    <button data-page="master"><span class="ico">💊</span>Obat</button>
+    <button data-page="opname"><span class="ico">📋</span>Opname</button>
+    <button data-page="history"><span class="ico">🕓</span>Riwayat</button>
+    <button data-page="reports"><span class="ico">📊</span>Laporan</button>
+  </nav>
+</div>
+
+<!-- Modal sheet & toast -->
+<div class="sheet-overlay" id="sheetOverlay"><div class="sheet" id="sheetBox"></div></div>
+<div id="toast"></div>
+<div class="loader hidden" id="loader"><div class="spinner"></div></div>
+
+<!-- Library eksternal (lazy/CDN). Boleh dihapus jika ingin 100% offline minimal -->
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+<script src="https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js" defer></script>
+
+<script src="app.js"></script>
+</body>
+</html>
